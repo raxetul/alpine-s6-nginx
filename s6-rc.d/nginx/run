@@ -1,4 +1,7 @@
 #!/command/with-contenv sh
 echo "STARTED SERVICE: nginx"
+## Ensure the log and pid directories exist. /log is a mounted volume, so a
+## mkdir in the Dockerfile would be masked at runtime; create them here.
+mkdir -p /log/nginx /run/nginx
 ## nginx reads its config from the mounted /conf volume.
 exec nginx -c /conf/nginx.conf -g 'daemon off;'
