@@ -2,12 +2,10 @@ FROM raxetul/alpine-s6-base
 
 LABEL maintainer="Emrah URHAN <raxetul@gmail.com>"
 
-COPY nginx-service /s6/nginx-service
-RUN apk update && apk add --no-cache \
-        nginx \
-      && rm -rf /var/cache/apk/* \
-      && chmod +x /s6/nginx-service/run /s6/nginx-service/finish \
-      && chown root /s6/nginx-service/run /s6/nginx-service/finish \
-      && mkdir -p /run/nginx && touch /run/nginx/nginx.pid \
-      && rm -rf /var/cache/apk/*
-## Don't setup ENTRYPOINT, it is set to s6 superviser in alpine-s6-base image, see Dockerfile of alpine-s6-base image
+COPY s6-rc.d /etc/s6-overlay/s6-rc.d
+
+RUN apk add --no-cache nginx \
+  && mkdir -p /run/nginx \
+  && chmod +x /etc/s6-overlay/s6-rc.d/nginx/run
+
+## ENTRYPOINT (/init from s6-overlay) is inherited from alpine-s6-base. Do not override it.

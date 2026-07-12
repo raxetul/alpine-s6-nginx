@@ -1,0 +1,4 @@
+#!/command/with-contenv sh
+echo "STARTED SERVICE: nginx"
+## nginx reads its config from the mounted /conf volume.
+exec nginx -c /conf/nginx.conf -g 'daemon off;'
