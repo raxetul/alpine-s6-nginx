@@ -1,7 +1,6 @@
-version: '2'
-
 services:
   nginx:
+    build: .
     image: alpine-s6-nginx
     volumes:
       - ./conf:/conf
